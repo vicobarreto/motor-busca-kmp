@@ -2,6 +2,58 @@
 
 UFRPE · Departamento de Computação · Algoritmos e Estruturas de Dados
 
+## Descrição da solução
+
+A ferramenta é um programa de linha de comando em Python, sem dependências externas, com três
+operações: `add` (clona e cadastra), `list` e `search`.
+
+### Organização
+
+```mermaid
+flowchart LR
+    CLI[cli] --> AQ[aquisicao] --> GIT[git]
+    AQ --> CAD[(cadastro)]
+    CLI --> CO[corpus] --> GIT
+    CLI --> ALG[algoritmos]
+    CLI --> MOT[motor]
+    CO -- Arquivo --> MOT
+    ALG -- ResultadoBusca --> MOT
+    MOT --> POS[posicoes]
+    MOT -- Ocorrencia / Resumo --> AP[apresentacao]
+```
+
+Os algoritmos recebem apenas cadeias de caracteres: não leem arquivos, não chamam o Git e não
+imprimem. Os dois herdam de `Algoritmo`, em que a construção faz o pré-processamento e
+`buscar(texto)` devolve as posições e o número de comparações. Trocar de algoritmo é trocar a
+classe escolhida em `--algorithm`.
+
+### Decisões sobre o corpus e o contrato
+
+| Questão | Decisão |
+|---|---|
+| Quais arquivos | itens regulares (modos `100644` e `100755`) de `git ls-files`; submódulos não são arquivos |
+| Links simbólicos | identificados pelo modo `120000`, nunca seguidos, contados como ignorados |
+| Binários | arquivo com byte nulo |
+| Codificação | UTF-8; o BOM inicial é descartado |
+| Linhas | separadas por `\n`; o `\r` de um CRLF não é exibido |
+| Colunas | em *code points* Unicode, sem normalização |
+| Finais de linha no clone | `core.autocrlf=false`, para resultados iguais em qualquer sistema |
+| Caracteres de controle na saída | substituídos por `\ufffd` (exceto tabulação), para um repositório não enviar sequências de escape ao terminal |
+
+### Robustez e segurança
+
+- O clone é feito em uma pasta temporária; o repositório só é cadastrado se o clone terminar.
+  O cadastro é gravado com substituição atômica.
+- Duplicatas são rejeitadas sem distinguir caixa no identificador, como no GitHub.
+- Um arquivo ilegível é contado como ignorado, e um clone apagado é relatado sem interromper a
+  busca nos demais.
+- Nenhum código coletado é executado: hooks ficam desativados, submódulos não são inicializados
+  e a ferramenta apenas lê os arquivos.
+
+Nenhuma função de busca de substrings, expressão regular, `grep` ou serviço externo é usada para
+localizar ocorrências ou construir a tabela de prefixos. Os algoritmos comparam um caractere por
+vez e contam cada comparação.
+
 ## Análise de complexidade
 
 ### Notação

@@ -1,11 +1,11 @@
 """Seleção e leitura dos arquivos de um clone local (sem acesso à Internet)."""
 
 import stat
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterator, Optional
+from typing import Iterator
 
 from . import git
+from .contrato import Arquivo, CorpusIndisponivel
 
 BINARIO = "binário"
 NAO_UTF8 = "não é UTF-8"
@@ -14,15 +14,6 @@ LINK_SIMBOLICO = "link simbólico"
 
 _MODOS_REGULARES = ("100644", "100755")
 _MODO_LINK = "120000"
-
-
-@dataclass(frozen=True)
-class Arquivo:
-    """Um arquivo do corpus: ``texto`` quando pesquisável, ``ignorado`` caso contrário."""
-
-    caminho: str
-    texto: Optional[str] = None
-    ignorado: Optional[str] = None
 
 
 def ler_arquivo(raiz: Path, caminho: str) -> Arquivo:
@@ -50,8 +41,12 @@ def arquivos_versionados(raiz: Path) -> Iterator[Arquivo]:
     """Arquivos regulares versionados, em ordem de caminho. A pasta .git nunca aparece."""
     # Sem esta verificação, o git procuraria um repositório nos diretórios acima.
     if not (raiz / ".git").is_dir():
-        raise git.ErroGit(f"clone local ausente ou incompleto: {raiz}")
-    for modo, caminho in git.listar_versionados(raiz):
+        raise CorpusIndisponivel(f"clone local ausente ou incompleto: {raiz}")
+    try:
+        versionados = git.listar_versionados(raiz)
+    except git.ErroGit as erro:
+        raise CorpusIndisponivel(str(erro)) from erro
+    for modo, caminho in versionados:
         if modo == _MODO_LINK:
             yield Arquivo(caminho, ignorado=LINK_SIMBOLICO)
         elif modo in _MODOS_REGULARES:

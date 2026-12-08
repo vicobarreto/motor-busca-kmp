@@ -22,17 +22,7 @@ análise de complexidade, metodologia, resultados e discussão.
 
 Não há dependências externas.
 
-## Instalação
 
-```bash
-git clone https://github.com/vicobarreto/motor-busca-kmp
-cd motor-busca-kmp
-python -m venv .venv
-source .venv/bin/activate        # Windows (PowerShell): .venv\Scripts\Activate.ps1
-pip install -e .
-```
-
-Sem instalar, use `python -m busca` no lugar de `busca`, a partir da raiz do projeto.
 
 ## Execução
 
@@ -107,15 +97,3 @@ experimentos/     scripts de reprodução e resultados
 docs/             relatório técnico
 ```
 
-## Histórico de commits
-
-Os commits seguem os títulos e subtítulos do enunciado:
-
-1. Contexto e objetivo
-2. Especificação funcional, e o subtítulo *Aquisição e organização do corpus*
-3. Contrato da busca, e o subtítulo *Exemplo de saída*
-4. Requisitos algorítmicos
-5. Análise de complexidade
-6. Avaliação experimental
-7. Testes de correção
-8. Entrega

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "busca-codigo"
+version = "1.0.0"
+description = "Motor de busca em código-fonte de múltiplos repositórios (KMP x ingênuo)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+busca = "busca.cli:main"
+
+[tool.setuptools]
+packages = ["busca", "busca.algoritmos"]

@@ -5,6 +5,8 @@ algoritmo de Knuth–Morris–Pratt (KMP).
 
 ## Contexto e objetivo
 
+Feito por Vinícius Barreto e Laércio Neto.
+
 Uma versão elementar da busca de código de plataformas como o GitHub: a ferramenta localiza
 **todas** as ocorrências de uma cadeia de caracteres em um conjunto de repositórios públicos
 mantidos localmente.

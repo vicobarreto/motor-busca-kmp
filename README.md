@@ -12,8 +12,8 @@ mantidos localmente.
 O objetivo central é implementar o KMP e compará-lo experimentalmente com o algoritmo
 ingênuo. Não há indexação, classificação por relevância nem busca semântica.
 
-**[Relatório técnico](docs/relatorio.md)**: solução, análise de complexidade, metodologia,
-resultados e discussão.
+**Relatório técnico** ([PDF](docs/relatorio.pdf) ou [Markdown](docs/relatorio.md)): solução,
+análise de complexidade, metodologia, resultados e discussão.
 
 ## Requisitos
 

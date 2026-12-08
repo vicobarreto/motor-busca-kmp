@@ -1,11 +1,17 @@
 """Interface de linha de comando."""
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
+from .algoritmos import ALGORITMOS
+from .apresentacao import imprimir_arquivo, imprimir_resumo
 from .aquisicao import adicionar
 from .cadastro import Cadastro, ErroCadastro, diretorio_padrao
+from .contrato import PadraoInvalido
+from .corpus import arquivos_versionados
+from .motor import pesquisar
 
 
 def criar_parser() -> argparse.ArgumentParser:
@@ -21,14 +27,14 @@ def criar_parser() -> argparse.ArgumentParser:
     )
     comandos = parser.add_subparsers(dest="comando", required=True)
 
-    adicionar = comandos.add_parser("add", help="cadastra e clona um repositório")
-    adicionar.add_argument("url")
+    inclusao = comandos.add_parser("add", help="cadastra e clona um repositório")
+    inclusao.add_argument("url")
 
     comandos.add_parser("list", help="lista os repositórios cadastrados")
 
-    pesquisar = comandos.add_parser("search", help="pesquisa um padrão no corpus local")
-    pesquisar.add_argument("padrao")
-    pesquisar.add_argument("--algorithm", choices=("kmp", "naive"), default="kmp")
+    busca = comandos.add_parser("search", help="pesquisa um padrão no corpus local")
+    busca.add_argument("padrao")
+    busca.add_argument("--algorithm", choices=tuple(ALGORITMOS), default="kmp")
 
     return parser
 
@@ -55,6 +61,20 @@ def comando_list(cadastro: Cadastro) -> int:
     return 0
 
 
+def comando_search(cadastro: Cadastro, padrao: str, nome_algoritmo: str) -> int:
+    # Construído uma única vez por consulta: é aqui que o KMP calcula a tabela.
+    algoritmo = ALGORITMOS[nome_algoritmo](padrao)
+    repositorios = cadastro.listar()
+    if not repositorios:
+        print("Nenhum repositório cadastrado.", file=sys.stderr)
+    corpus = (
+        (r.identificador, arquivos_versionados(cadastro.caminho(r))) for r in repositorios
+    )
+    resumo = pesquisar(algoritmo, corpus, imprimir_arquivo)
+    imprimir_resumo(resumo, algoritmo.nome)
+    return 1 if any(r.erro for r in resumo.repositorios) else 0
+
+
 def main(argv=None) -> int:
     configurar_saida()
     argumentos = criar_parser().parse_args(argv)
@@ -64,8 +84,10 @@ def main(argv=None) -> int:
             return comando_add(cadastro, argumentos.url)
         if argumentos.comando == "list":
             return comando_list(cadastro)
-        print(f"comando ainda não implementado: {argumentos.comando}", file=sys.stderr)
-        return 2
-    except ErroCadastro as erro:
+        return comando_search(cadastro, argumentos.padrao, argumentos.algorithm)
+    except (ErroCadastro, PadraoInvalido) as erro:
         print(f"erro: {erro}", file=sys.stderr)
         return 1
+    except BrokenPipeError:  # saída encadeada em um comando como `head`
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0

@@ -1,0 +1,83 @@
+serie,familia,padrao,m,arquivos,N,algoritmo,ocorrencias,comp_preprocessamento,comp_busca,comp_total,sha256_ocorrencias
+N,self,"""self""",4,195,911550,kmp,1055,3,949621,949624,40cf66a163f3f898
+N,self,"""self""",4,195,911550,naive,1055,0,957647,957647,40cf66a163f3f898
+N,16 espaços,"""                """,16,195,911550,kmp,2728,15,1091808,1091823,7f587c8d46455198
+N,16 espaços,"""                """,16,195,911550,naive,2728,0,1504140,1504140,7f587c8d46455198
+N,NotImplementedError,"""NotImplementedError""",19,195,911550,kmp,5,18,913842,913860,ef374d9954f838b1
+N,NotImplementedError,"""NotImplementedError""",19,195,911550,naive,5,0,912020,912020,ef374d9954f838b1
+N,return ¤ (ausente),"""return ¤""",8,195,911550,kmp,0,8,949680,949688,4f53cda18c2baa0c
+N,return ¤ (ausente),"""return ¤""",8,195,911550,naive,0,0,962199,962199,4f53cda18c2baa0c
+N,self,"""self""",4,210,1823092,kmp,1059,3,1882831,1882834,c3d728c19e806928
+N,self,"""self""",4,210,1823092,naive,1059,0,1890911,1890911,c3d728c19e806928
+N,16 espaços,"""                """,16,210,1823092,kmp,2739,15,2021835,2021850,3fd295f7c67eb626
+N,16 espaços,"""                """,16,210,1823092,naive,2739,0,2439297,2439297,3fd295f7c67eb626
+N,NotImplementedError,"""NotImplementedError""",19,210,1823092,kmp,5,18,1825417,1825435,ef374d9954f838b1
+N,NotImplementedError,"""NotImplementedError""",19,210,1823092,naive,5,0,1823332,1823332,ef374d9954f838b1
+N,return ¤ (ausente),"""return ¤""",8,210,1823092,kmp,0,8,1873235,1873243,4f53cda18c2baa0c
+N,return ¤ (ausente),"""return ¤""",8,210,1823092,naive,0,0,1885862,1885862,4f53cda18c2baa0c
+N,self,"""self""",4,339,2734656,kmp,1773,3,2830828,2830831,27145a8d8e009714
+N,self,"""self""",4,339,2734656,naive,1773,0,2845619,2845619,27145a8d8e009714
+N,16 espaços,"""                """,16,339,2734656,kmp,4900,15,3079329,3079344,fd362dcd5a511819
+N,16 espaços,"""                """,16,339,2734656,naive,4900,0,3773039,3773039,fd362dcd5a511819
+N,NotImplementedError,"""NotImplementedError""",19,339,2734656,kmp,12,18,2738430,2738448,bd4255020cf89367
+N,NotImplementedError,"""NotImplementedError""",19,339,2734656,naive,12,0,2734920,2734920,bd4255020cf89367
+N,return ¤ (ausente),"""return ¤""",8,339,2734656,kmp,0,8,2816137,2816145,4f53cda18c2baa0c
+N,return ¤ (ausente),"""return ¤""",8,339,2734656,naive,0,0,2838363,2838363,4f53cda18c2baa0c
+N,self,"""self""",4,405,3646210,kmp,3295,3,3776897,3776900,c19f57b9178babef
+N,self,"""self""",4,405,3646210,naive,3295,0,3800643,3800643,c19f57b9178babef
+N,16 espaços,"""                """,16,405,3646210,kmp,8663,15,4149592,4149607,83755c8d79e5af41
+N,16 espaços,"""                """,16,405,3646210,naive,8663,0,5294374,5294374,83755c8d79e5af41
+N,NotImplementedError,"""NotImplementedError""",19,405,3646210,kmp,16,18,3651527,3651545,dcd940bf69cacc85
+N,NotImplementedError,"""NotImplementedError""",19,405,3646210,naive,16,0,3647790,3647790,dcd940bf69cacc85
+N,return ¤ (ausente),"""return ¤""",8,405,3646210,kmp,0,8,3756583,3756591,4f53cda18c2baa0c
+N,return ¤ (ausente),"""return ¤""",8,405,3646210,naive,0,0,3787944,3787944,4f53cda18c2baa0c
+N,self,"""self""",4,530,4557769,kmp,4307,3,4726209,4726212,76c644075f04acad
+N,self,"""self""",4,530,4557769,naive,4307,0,4758792,4758792,76c644075f04acad
+N,16 espaços,"""                """,16,530,4557769,kmp,10754,15,5251112,5251127,a94673b78cffbf1e
+N,16 espaços,"""                """,16,530,4557769,naive,10754,0,6859755,6859755,a94673b78cffbf1e
+N,NotImplementedError,"""NotImplementedError""",19,530,4557769,kmp,26,18,4565335,4565353,7f54b7b4db65d007
+N,NotImplementedError,"""NotImplementedError""",19,530,4557769,naive,26,0,4560897,4560897,7f54b7b4db65d007
+N,return ¤ (ausente),"""return ¤""",8,530,4557769,kmp,0,8,4705045,4705053,4f53cda18c2baa0c
+N,return ¤ (ausente),"""return ¤""",8,530,4557769,naive,0,0,4747924,4747924,4f53cda18c2baa0c
+m,indentação,""" """,1,530,4557769,kmp,704097,0,4557769,4557769,87d002572e80d016
+m,indentação,""" """,1,530,4557769,naive,704097,0,4557769,4557769,87d002572e80d016
+m,indentação,"""  """,2,530,4557769,kmp,341630,1,4920236,4920237,2f40518c8fd2a9d2
+m,indentação,"""  """,2,530,4557769,naive,341630,0,5261348,5261348,2f40518c8fd2a9d2
+m,indentação,"""    """,4,530,4557769,kmp,228402,3,5033464,5033467,204dcd6f6e92d43b
+m,indentação,"""    """,4,530,4557769,naive,228402,0,5885508,5885508,204dcd6f6e92d43b
+m,indentação,"""        """,8,530,4557769,kmp,87894,7,5173972,5173979,aea045365389265e
+m,indentação,"""        """,8,530,4557769,naive,87894,0,6549026,6549026,aea045365389265e
+m,indentação,"""                """,16,530,4557769,kmp,10754,15,5251112,5251127,a94673b78cffbf1e
+m,indentação,"""                """,16,530,4557769,naive,10754,0,6859755,6859755,a94673b78cffbf1e
+m,indentação,"""                                """,32,530,4557769,kmp,1031,31,5260835,5260866,4dc452ac02ece31b
+m,indentação,"""                                """,32,530,4557769,naive,1031,0,6907866,6907866,4dc452ac02ece31b
+m,indentação,"""                                                                """,64,530,4557769,kmp,259,63,5261607,5261670,88e9523ced640710
+m,indentação,"""                                                                """,64,530,4557769,naive,259,0,6901562,6901562,88e9523ced640710
+m,frase de licença,"""T""",1,530,4557769,kmp,13473,0,4557769,4557769,14e27b15c723f46a
+m,frase de licença,"""T""",1,530,4557769,naive,13473,0,4557769,4557769,14e27b15c723f46a
+m,frase de licença,"""TH""",2,530,4557769,kmp,166,1,4571076,4571077,c2207b39adf380c8
+m,frase de licença,"""TH""",2,530,4557769,naive,166,0,4570724,4570724,c2207b39adf380c8
+m,frase de licença,"""THIS""",4,530,4557769,kmp,10,3,4571232,4571235,8dad12abeeaf4bac
+m,frase de licença,"""THIS""",4,530,4557769,naive,10,0,4569867,4569867,8dad12abeeaf4bac
+m,frase de licença,"""THIS SOF""",8,530,4557769,kmp,4,7,4571238,4571245,ea03f2595c20b4d1
+m,frase de licença,"""THIS SOF""",8,530,4557769,naive,4,0,4567812,4567812,ea03f2595c20b4d1
+m,frase de licença,"""THIS SOFTWARE IS""",16,530,4557769,kmp,4,16,4571234,4571250,ea03f2595c20b4d1
+m,frase de licença,"""THIS SOFTWARE IS""",16,530,4557769,naive,4,0,4563697,4563697,ea03f2595c20b4d1
+m,frase de licença,"""THIS SOFTWARE IS PROVIDED BY THE""",32,530,4557769,kmp,4,33,4571230,4571263,ea03f2595c20b4d1
+m,frase de licença,"""THIS SOFTWARE IS PROVIDED BY THE""",32,530,4557769,naive,4,0,4555619,4555619,ea03f2595c20b4d1
+m,frase de licença,"""THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUT""",64,530,4557769,kmp,4,67,4571222,4571289,ea03f2595c20b4d1
+m,frase de licença,"""THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUT""",64,530,4557769,naive,4,0,4539983,4539983,ea03f2595c20b4d1
+m,ausente,"""¤""",1,530,4557769,kmp,0,0,4557769,4557769,4f53cda18c2baa0c
+m,ausente,"""¤""",1,530,4557769,naive,0,0,4557769,4557769,4f53cda18c2baa0c
+m,ausente,""" ¤""",2,530,4557769,kmp,0,1,5261866,5261867,4f53cda18c2baa0c
+m,ausente,""" ¤""",2,530,4557769,naive,0,0,5261348,5261348,4f53cda18c2baa0c
+m,ausente,"""   ¤""",4,530,4557769,kmp,0,5,5261866,5261871,4f53cda18c2baa0c
+m,ausente,"""   ¤""",4,530,4557769,naive,0,0,5885508,5885508,4f53cda18c2baa0c
+m,ausente,"""       ¤""",8,530,4557769,kmp,0,13,5261866,5261879,4f53cda18c2baa0c
+m,ausente,"""       ¤""",8,530,4557769,naive,0,0,6549026,6549026,4f53cda18c2baa0c
+m,ausente,"""        self.na¤""",16,530,4557769,kmp,0,22,5248104,5248126,4f53cda18c2baa0c
+m,ausente,"""        self.na¤""",16,530,4557769,naive,0,0,6638677,6638677,4f53cda18c2baa0c
+m,ausente,"""        self.name = name if nam¤""",32,530,4557769,kmp,0,42,5248088,5248130,4f53cda18c2baa0c
+m,ausente,"""        self.name = name if nam¤""",32,530,4557769,naive,0,0,6627953,6627953,4f53cda18c2baa0c
+m,ausente,"""        self.name = name if name is not None else self.__class_¤""",64,530,4557769,kmp,0,79,5248088,5248167,4f53cda18c2baa0c
+m,ausente,"""        self.name = name if name is not None else self.__class_¤""",64,530,4557769,naive,0,0,6605854,6605854,4f53cda18c2baa0c

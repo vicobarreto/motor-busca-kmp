@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="366" viewBox="0 0 1290 366" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1290" height="366" fill="#fff"/>
+<text x="645.0" y="26.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="600">Comparações totais em função do comprimento do padrão (m)</text>
+<line x1="535.0" x2="569.0" y1="48" y2="48" stroke="#2a78d6" stroke-width="2" stroke-dasharray=""/>
+<circle cx="552.0" cy="48.0" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<text x="577.0" y="52.0" font-size="13" fill="#1f2328" text-anchor="start" >KMP</text>
+<line x1="665.0" x2="699.0" y1="48" y2="48" stroke="#eb6834" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="678.0" y="44.0" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<text x="707.0" y="52.0" font-size="13" fill="#1f2328" text-anchor="start" >Ingênuo</text>
+<text x="238.0" y="88.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">indentação</text>
+<line x1="66" x2="410" y1="318.0" y2="318.0" stroke="#e3e6ea"/>
+<text x="58.0" y="322.0" font-size="11" fill="#59636e" text-anchor="end" >0</text>
+<line x1="66" x2="410" y1="264.5" y2="264.5" stroke="#e3e6ea"/>
+<text x="58.0" y="268.5" font-size="11" fill="#59636e" text-anchor="end" >2</text>
+<line x1="66" x2="410" y1="211.0" y2="211.0" stroke="#e3e6ea"/>
+<text x="58.0" y="215.0" font-size="11" fill="#59636e" text-anchor="end" >4</text>
+<line x1="66" x2="410" y1="157.5" y2="157.5" stroke="#e3e6ea"/>
+<text x="58.0" y="161.5" font-size="11" fill="#59636e" text-anchor="end" >6</text>
+<line x1="66" x2="410" y1="104.0" y2="104.0" stroke="#e3e6ea"/>
+<text x="58.0" y="108.0" font-size="11" fill="#59636e" text-anchor="end" >8</text>
+<text x="66.0" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >1</text>
+<text x="123.3" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >2</text>
+<text x="180.7" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >4</text>
+<text x="238.0" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >8</text>
+<text x="295.3" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >16</text>
+<text x="352.7" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >32</text>
+<text x="410.0" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >64</text>
+<text x="238.0" y="354.0" font-size="12" fill="#59636e" text-anchor="middle" >m (caracteres, escala log₂)</text>
+<text x="0.0" y="0.0" font-size="12" fill="#59636e" text-anchor="middle" transform="translate(16,211.0) rotate(-90)">comparações (milhões)</text>
+<polyline points="66.0,196.1 123.3,186.4 180.7,183.4 238.0,179.6 295.3,177.5 352.7,177.3 410.0,177.3" fill="none" stroke="#2a78d6" stroke-width="2" stroke-dasharray=""/>
+<circle cx="66.0" cy="196.1" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="123.3" cy="186.4" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="180.7" cy="183.4" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="238.0" cy="179.6" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="295.3" cy="177.5" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="352.7" cy="177.3" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="410.0" cy="177.3" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<polyline points="66.0,196.1 123.3,177.3 180.7,160.6 238.0,142.8 295.3,134.5 352.7,133.2 410.0,133.4" fill="none" stroke="#eb6834" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="62.0" y="192.1" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="119.3" y="173.3" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="176.7" y="156.6" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="234.0" y="138.8" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="291.3" y="130.5" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="348.7" y="129.2" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="406.0" y="129.4" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<text x="668.0" y="88.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">frase de licença</text>
+<line x1="496" x2="840" y1="318.0" y2="318.0" stroke="#e3e6ea"/>
+<text x="488.0" y="322.0" font-size="11" fill="#59636e" text-anchor="end" >0</text>
+<line x1="496" x2="840" y1="264.5" y2="264.5" stroke="#e3e6ea"/>
+<text x="488.0" y="268.5" font-size="11" fill="#59636e" text-anchor="end" >2</text>
+<line x1="496" x2="840" y1="211.0" y2="211.0" stroke="#e3e6ea"/>
+<text x="488.0" y="215.0" font-size="11" fill="#59636e" text-anchor="end" >4</text>
+<line x1="496" x2="840" y1="157.5" y2="157.5" stroke="#e3e6ea"/>
+<text x="488.0" y="161.5" font-size="11" fill="#59636e" text-anchor="end" >6</text>
+<line x1="496" x2="840" y1="104.0" y2="104.0" stroke="#e3e6ea"/>
+<text x="488.0" y="108.0" font-size="11" fill="#59636e" text-anchor="end" >8</text>
+<text x="496.0" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >1</text>
+<text x="553.3" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >2</text>
+<text x="610.7" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >4</text>
+<text x="668.0" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >8</text>
+<text x="725.3" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >16</text>
+<text x="782.7" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >32</text>
+<text x="840.0" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >64</text>
+<text x="668.0" y="354.0" font-size="12" fill="#59636e" text-anchor="middle" >m (caracteres, escala log₂)</text>
+<text x="0.0" y="0.0" font-size="12" fill="#59636e" text-anchor="middle" transform="translate(446,211.0) rotate(-90)">comparações (milhões)</text>
+<polyline points="496.0,196.1 553.3,195.7 610.7,195.7 668.0,195.7 725.3,195.7 782.7,195.7 840.0,195.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-dasharray=""/>
+<circle cx="496.0" cy="196.1" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="553.3" cy="195.7" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="610.7" cy="195.7" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="668.0" cy="195.7" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="725.3" cy="195.7" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="782.7" cy="195.7" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="840.0" cy="195.7" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<polyline points="496.0,196.1 553.3,195.7 610.7,195.8 668.0,195.8 725.3,195.9 782.7,196.1 840.0,196.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="492.0" y="192.1" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="549.3" y="191.7" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="606.7" y="191.8" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="664.0" y="191.8" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="721.3" y="191.9" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="778.7" y="192.1" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="836.0" y="192.6" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<text x="1098.0" y="88.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">ausente</text>
+<line x1="926" x2="1270" y1="318.0" y2="318.0" stroke="#e3e6ea"/>
+<text x="918.0" y="322.0" font-size="11" fill="#59636e" text-anchor="end" >0</text>
+<line x1="926" x2="1270" y1="264.5" y2="264.5" stroke="#e3e6ea"/>
+<text x="918.0" y="268.5" font-size="11" fill="#59636e" text-anchor="end" >2</text>
+<line x1="926" x2="1270" y1="211.0" y2="211.0" stroke="#e3e6ea"/>
+<text x="918.0" y="215.0" font-size="11" fill="#59636e" text-anchor="end" >4</text>
+<line x1="926" x2="1270" y1="157.5" y2="157.5" stroke="#e3e6ea"/>
+<text x="918.0" y="161.5" font-size="11" fill="#59636e" text-anchor="end" >6</text>
+<line x1="926" x2="1270" y1="104.0" y2="104.0" stroke="#e3e6ea"/>
+<text x="918.0" y="108.0" font-size="11" fill="#59636e" text-anchor="end" >8</text>
+<text x="926.0" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >1</text>
+<text x="983.3" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >2</text>
+<text x="1040.7" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >4</text>
+<text x="1098.0" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >8</text>
+<text x="1155.3" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >16</text>
+<text x="1212.7" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >32</text>
+<text x="1270.0" y="335.0" font-size="11" fill="#59636e" text-anchor="middle" >64</text>
+<text x="1098.0" y="354.0" font-size="12" fill="#59636e" text-anchor="middle" >m (caracteres, escala log₂)</text>
+<text x="0.0" y="0.0" font-size="12" fill="#59636e" text-anchor="middle" transform="translate(876,211.0) rotate(-90)">comparações (milhões)</text>
+<polyline points="926.0,196.1 983.3,177.2 1040.7,177.2 1098.0,177.2 1155.3,177.6 1212.7,177.6 1270.0,177.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-dasharray=""/>
+<circle cx="926.0" cy="196.1" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="983.3" cy="177.2" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="1040.7" cy="177.2" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="1098.0" cy="177.2" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="1155.3" cy="177.6" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="1212.7" cy="177.6" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<circle cx="1270.0" cy="177.6" r="4.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>
+<polyline points="926.0,196.1 983.3,177.3 1040.7,160.6 1098.0,142.8 1155.3,140.4 1212.7,140.7 1270.0,141.3" fill="none" stroke="#eb6834" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="922.0" y="192.1" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="979.3" y="173.3" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="1036.7" y="156.6" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="1094.0" y="138.8" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="1151.3" y="136.4" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="1208.7" y="136.7" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+<rect x="1266.0" y="137.3" width="8" height="8" fill="#eb6834" stroke="#fff" stroke-width="1.5"/>
+</svg>

@@ -113,3 +113,154 @@ minificados aproximam esse cenário.
 Em memória, o programa mantém um arquivo por vez: seu texto, os inícios de linha e as
 ocorrências dele, que são impressas antes de passar ao próximo. O pico é proporcional ao maior
 arquivo (e às ocorrências nele), não a $N$ nem a $z$.
+
+## Metodologia experimental
+
+- **Corpus:** três repositórios públicos reais, em commits fixos (`experimentos/corpus.json`),
+  obtidos com `core.autocrlf=false` para que $N$ seja o mesmo em qualquer sistema. Só entram os
+  arquivos que a própria ferramenta pesquisa (versionados, regulares, UTF-8).
+- **Métrica:** apenas comparações entre caracteres, contadas dentro dos algoritmos. Testes de
+  índices não contam; a validação do padrão e a localização de linhas, que não fazem parte de
+  nenhum dos algoritmos, também não. Nenhum tempo de execução foi medido.
+- **Série 1 (varia $N$):** cinco subconjuntos aninhados com cerca de 20%, 40%, 60%, 80% e 100%
+  dos caracteres. Os arquivos seguem uma permutação fixa (SHA-256 do nome), que mistura os três
+  repositórios. Padrões: `self` (frequente, $m=4$), 16 espaços (frequente e repetitivo, $m=16$),
+  `NotImplementedError` (raro, $m=19$) e `return ¤` (ausente, $m=8$).
+- **Série 2 (varia $m$):** corpus completo e $m \in \{1, 2, 4, 8, 16, 32, 64\}$ em três famílias:
+  *indentação* ($m$ espaços), *frase de licença* (prefixos de
+  `THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS`) e *ausente* (os $m-1$
+  primeiros caracteres de uma linha de código indentada com 8 espaços, seguidos de `¤`, símbolo
+  que não ocorre no corpus).
+- **Correção:** em cada uma das 41 configurações, as listas de ocorrências
+  (repositório, arquivo, linha, coluna) dos dois algoritmos são comparadas elemento a elemento; o
+  script aborta se divergirem. O resumo SHA-256 de cada lista fica em `resultados.csv`.
+
+Para reproduzir: `python experimentos/executar.py`. Dados brutos em
+[`experimentos/resultados`](../experimentos/resultados).
+
+## Resultados
+
+![Comparações em função de N](../experimentos/resultados/comparacoes_por_N.svg)
+
+![Comparações em função de m](../experimentos/resultados/comparacoes_por_m.svg)
+
+### Corpus
+
+| Repositório | Commit | Arquivos pesquisados | Ignorados | Caracteres |
+|---|---|---:|---:|---:|
+| [psf/requests](https://github.com/psf/requests) | `76dfda3dbbe33933fa68700320ad889a3b97aa6a` | 122 | 8 | 1.547.565 |
+| [pallets/flask](https://github.com/pallets/flask) | `49943b5a94413a530761350f04e896f76e8d620e` | 231 | 5 | 1.447.282 |
+| [pallets/click](https://github.com/pallets/click) | `08b803cf32ceb2ae6a772c62d5da42757a897d44` | 177 | 2 | 1.562.922 |
+| **Total** | | **530** | **15** | **4.557.769** |
+
+### Série 1 — variando o tamanho do corpus
+
+Pré = comparações no pré-processamento (no ingênuo é sempre 0).
+
+| Padrão / família | m | Arquivos | N | Ocorrências | Pré KMP | Busca KMP | Busca ingênuo | Ingênuo ÷ KMP (totais) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| self | 4 | 195 | 911.550 | 1.055 | 3 | 949.621 | 957.647 | 1,0084 |
+| 16 espaços | 16 | 195 | 911.550 | 2.728 | 15 | 1.091.808 | 1.504.140 | 1,3776 |
+| NotImplementedError | 19 | 195 | 911.550 | 5 | 18 | 913.842 | 912.020 | 0,9980 |
+| return ¤ (ausente) | 8 | 195 | 911.550 | 0 | 8 | 949.680 | 962.199 | 1,0132 |
+| self | 4 | 210 | 1.823.092 | 1.059 | 3 | 1.882.831 | 1.890.911 | 1,0043 |
+| 16 espaços | 16 | 210 | 1.823.092 | 2.739 | 15 | 2.021.835 | 2.439.297 | 1,2065 |
+| NotImplementedError | 19 | 210 | 1.823.092 | 5 | 18 | 1.825.417 | 1.823.332 | 0,9988 |
+| return ¤ (ausente) | 8 | 210 | 1.823.092 | 0 | 8 | 1.873.235 | 1.885.862 | 1,0067 |
+| self | 4 | 339 | 2.734.656 | 1.773 | 3 | 2.830.828 | 2.845.619 | 1,0052 |
+| 16 espaços | 16 | 339 | 2.734.656 | 4.900 | 15 | 3.079.329 | 3.773.039 | 1,2253 |
+| NotImplementedError | 19 | 339 | 2.734.656 | 12 | 18 | 2.738.430 | 2.734.920 | 0,9987 |
+| return ¤ (ausente) | 8 | 339 | 2.734.656 | 0 | 8 | 2.816.137 | 2.838.363 | 1,0079 |
+| self | 4 | 405 | 3.646.210 | 3.295 | 3 | 3.776.897 | 3.800.643 | 1,0063 |
+| 16 espaços | 16 | 405 | 3.646.210 | 8.663 | 15 | 4.149.592 | 5.294.374 | 1,2759 |
+| NotImplementedError | 19 | 405 | 3.646.210 | 16 | 18 | 3.651.527 | 3.647.790 | 0,9990 |
+| return ¤ (ausente) | 8 | 405 | 3.646.210 | 0 | 8 | 3.756.583 | 3.787.944 | 1,0083 |
+| self | 4 | 530 | 4.557.769 | 4.307 | 3 | 4.726.209 | 4.758.792 | 1,0069 |
+| 16 espaços | 16 | 530 | 4.557.769 | 10.754 | 15 | 5.251.112 | 6.859.755 | 1,3063 |
+| NotImplementedError | 19 | 530 | 4.557.769 | 26 | 18 | 4.565.335 | 4.560.897 | 0,9990 |
+| return ¤ (ausente) | 8 | 530 | 4.557.769 | 0 | 8 | 4.705.045 | 4.747.924 | 1,0091 |
+
+### Série 2 — variando o comprimento do padrão
+
+Pré = comparações no pré-processamento (no ingênuo é sempre 0).
+
+| Padrão / família | m | Arquivos | N | Ocorrências | Pré KMP | Busca KMP | Busca ingênuo | Ingênuo ÷ KMP (totais) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| indentação | 1 | 530 | 4.557.769 | 704.097 | 0 | 4.557.769 | 4.557.769 | 1,0000 |
+| indentação | 2 | 530 | 4.557.769 | 341.630 | 1 | 4.920.236 | 5.261.348 | 1,0693 |
+| indentação | 4 | 530 | 4.557.769 | 228.402 | 3 | 5.033.464 | 5.885.508 | 1,1693 |
+| indentação | 8 | 530 | 4.557.769 | 87.894 | 7 | 5.173.972 | 6.549.026 | 1,2658 |
+| indentação | 16 | 530 | 4.557.769 | 10.754 | 15 | 5.251.112 | 6.859.755 | 1,3063 |
+| indentação | 32 | 530 | 4.557.769 | 1.031 | 31 | 5.260.835 | 6.907.866 | 1,3131 |
+| indentação | 64 | 530 | 4.557.769 | 259 | 63 | 5.261.607 | 6.901.562 | 1,3117 |
+| frase de licença | 1 | 530 | 4.557.769 | 13.473 | 0 | 4.557.769 | 4.557.769 | 1,0000 |
+| frase de licença | 2 | 530 | 4.557.769 | 166 | 1 | 4.571.076 | 4.570.724 | 0,9999 |
+| frase de licença | 4 | 530 | 4.557.769 | 10 | 3 | 4.571.232 | 4.569.867 | 0,9997 |
+| frase de licença | 8 | 530 | 4.557.769 | 4 | 7 | 4.571.238 | 4.567.812 | 0,9992 |
+| frase de licença | 16 | 530 | 4.557.769 | 4 | 16 | 4.571.234 | 4.563.697 | 0,9983 |
+| frase de licença | 32 | 530 | 4.557.769 | 4 | 33 | 4.571.230 | 4.555.619 | 0,9966 |
+| frase de licença | 64 | 530 | 4.557.769 | 4 | 67 | 4.571.222 | 4.539.983 | 0,9932 |
+| ausente | 1 | 530 | 4.557.769 | 0 | 0 | 4.557.769 | 4.557.769 | 1,0000 |
+| ausente | 2 | 530 | 4.557.769 | 0 | 1 | 5.261.866 | 5.261.348 | 0,9999 |
+| ausente | 4 | 530 | 4.557.769 | 0 | 5 | 5.261.866 | 5.885.508 | 1,1185 |
+| ausente | 8 | 530 | 4.557.769 | 0 | 13 | 5.261.866 | 6.549.026 | 1,2446 |
+| ausente | 16 | 530 | 4.557.769 | 0 | 22 | 5.248.104 | 6.638.677 | 1,2650 |
+| ausente | 32 | 530 | 4.557.769 | 0 | 42 | 5.248.088 | 6.627.953 | 1,2629 |
+| ausente | 64 | 530 | 4.557.769 | 0 | 79 | 5.248.088 | 6.605.854 | 1,2587 |
+
+## Discussão
+
+**Os dois algoritmos concordam.** Todas as configurações produziram conjuntos de ocorrências
+idênticos.
+
+**Crescimento com $N$.** Para um padrão fixo, as comparações dos dois algoritmos crescem
+aproximadamente em linha reta com $N$, como previsto por $\Theta(N)$ para o KMP. A inclinação
+depende do conteúdo, não só do tamanho: no degrau de 20% para 40% entra o arquivo
+`ext/requests-logo.svg` (883.794 caracteres, 19% do corpus), quase sem indentação. As
+ocorrências de 16 espaços passam apenas de 2.728 para 2.739 e a razão ingênuo/KMP cai de 1,38
+para 1,21, o que explica a mudança de inclinação nessa curva.
+
+**O KMP ficou sempre dentro de $[N, 2N]$.** O máximo observado foi cerca de $1{,}20N$, para
+16 espaços no menor subconjunto; no corpus completo, cerca de $1{,}15N$.
+
+**O ingênuo ficou muito longe de $mN$.** O máximo foi cerca de $1{,}65N$ (mesmo caso), e
+$1{,}52N$ no corpus completo, quando o pior caso para $m = 64$ permitiria $64N$, perto de
+292 milhões. Em código real a maioria dos alinhamentos falha no primeiro ou nos primeiros
+caracteres. O pior caso exige casamentos parciais longos em quase todas as posições, que aqui
+só aparecem em trechos de indentação, e esses são curtos.
+
+**Onde o KMP ajuda.** Em padrões que começam com trechos muito repetidos no texto. Na família
+*indentação*, o custo do ingênuo por alinhamento é limitado por $m$ e pelo tamanho da sequência
+de espaços: por isso cresce até $m \approx 16$ e depois estabiliza, pois sequências mais longas
+são raras (1.031 ocorrências para $m = 32$). A vantagem máxima na série 2 foi de 31%, e a maior
+de todas, 38%, no menor subconjunto da série 1.
+
+**Um resultado exato.** Na família *ausente*, para $m = 2, 4, 8$ o KMP fez 5.261.866 comparações
+de busca, que é $4.557.769 + 704.097$: o tamanho do corpus mais o número de espaços nele (as
+ocorrências da família *indentação* com $m = 1$). Como `¤` nunca casa, cada avanço de $j$ é
+desfeito depois por um recuo, que custa uma comparação extra. O valor não depende de $m$ nesse
+intervalo, enquanto o do ingênuo sobe de 5,26 para 6,55 milhões.
+
+**O ingênuo venceu em vários casos.** `NotImplementedError` (todos os tamanhos), a *frase de
+licença* com $m \ge 2$ e o padrão ausente com $m = 2$. Há dois motivos:
+
+1. **Fim de arquivo.** O ingênuo só testa os $n_i - m + 1$ alinhamentos que cabem no arquivo (e
+   nenhum quando $n_i < m$); o KMP, na forma clássica implementada, lê os $n_i$ caracteres. A
+   diferença acumula por arquivo, até cerca de $k(m-1)$. Para a frase com $m = 64$,
+   $k(m-1) = 33.390$ e a diferença medida foi 31.239. No ausente com $m = 2$, $k(m-1) = 530$ e a
+   diferença foi 518.
+2. **Primeiro caractere pouco frequente.** Com `T` ou `N` quase não há casamentos parciais, então
+   o ingênuo já faz perto de uma comparação por alinhamento e não sobra o que o KMP economizar.
+
+São diferenças menores que 1% (razão mínima de 0,993), compatíveis com a análise assintótica,
+que garante limites de pior caso e não uma vitória em toda entrada. Um corte antecipado no KMP
+quando o restante do arquivo não comporta o padrão reduziria o primeiro efeito; não foi feito
+para manter o algoritmo clássico.
+
+**Pré-processamento.** Ficou entre 0 e 79 comparações, sempre dentro de $2m - 3$ e desprezível
+diante dos milhões da busca. Isso depende do reaproveitamento: uma tabela por arquivo custaria,
+no padrão ausente com $m = 64$, $530 \times 79 = 41.870$ comparações.
+
+**Limitações.** Os três projetos são em Python e têm escala parecida, e os padrões foram
+escolhidos à mão. Os números valem para este corpus. Comparações de caracteres também não
+equivalem a tempo de execução.

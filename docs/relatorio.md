@@ -178,7 +178,7 @@ arquivo (e às ocorrências nele), não a $N$ nem a $z$.
   dos caracteres. Os arquivos seguem uma permutação fixa (SHA-256 do nome), que mistura os três
   repositórios. Padrões: `self` (frequente, $m=4$), 16 espaços (frequente e repetitivo, $m=16$),
   `NotImplementedError` (raro, $m=19$) e `return ¤` (ausente, $m=8$).
-- **Série 2 (varia $m$):** corpus completo e $m \in \{1, 2, 4, 8, 16, 32, 64\}$ em três famílias:
+- **Série 2 (varia $m$):** corpus completo e $m \in \lbrace 1, 2, 4, 8, 16, 32, 64 \rbrace$ em três famílias:
   *indentação* ($m$ espaços), *frase de licença* (prefixos de
   `THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS`) e *ausente* (os $m-1$
   primeiros caracteres de uma linha de código indentada com 8 espaços, seguidos de `¤`, símbolo
